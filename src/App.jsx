@@ -1,16 +1,18 @@
-import Footer from "./components/globalComponent/Footer"
-import Login from "./pages/auth/login/Login"
-import Register from "./pages/auth/register/Register"
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import AdminRoutes from './routes/AdminRoutes';
+import LandingRoutes from './routes/LandingRoutes';
+import './App.css';
 
-function App(){
-  return(
-    <>
-      {/* <Login/> */}
-      <Register/>
-      <Footer/>
-    </>
-    
-  )
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Jalur khusus halaman Admin */}
+        <Route path="/admin/*" element={<AdminRoutes />} />
+        <Route path="/*" element={<LandingRoutes />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
