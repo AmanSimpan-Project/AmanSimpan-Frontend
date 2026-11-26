@@ -9,8 +9,8 @@ import { User, Eye, EyeClosed } from "lucide-react"
 import authImage from "../../../assets/authImage.png"
 
 // Local component khusus untuk halaman auth
-import AuthSubmit from "../../../components/localComponent/AuthSubmit";
-import Divider from "../../../components/localComponent/Divider";
+import AuthSubmit from "../../../components/localComponent/auth/AuthSubmit";
+import Divider from "../../../components/localComponent/auth/Divider";
 
 function Login(){
     const [showPassword, setShowPassword] = useState(false);

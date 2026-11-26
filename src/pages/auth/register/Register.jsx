@@ -3,8 +3,8 @@ import { useState } from "react";
 
 import authImage from "../../../assets/authImage.png"
 
-import AuthSubmit from "../../../components/localComponent/AuthSubmit";
-import Divider from "../../../components/localComponent/Divider";
+import AuthSubmit from "../../../components/localComponent/auth/AuthSubmit";
+import Divider from "../../../components/localComponent/auth/Divider";
 
 function Register(){
     const [showPassword, setShowPassword] = useState(false);
