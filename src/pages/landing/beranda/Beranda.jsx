@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Search, ArrowRight } from "lucide-react";
 import bendaImg from "../../../assets/image/benda.svg";
+import ArticleCard from "../../../components/landing/ArticleCard";
+import { useArtikel } from "../../../hooks/landing/useArtikel";
 
 export default function Beranda() {
     const [keyword, setKeyword] = useState("");
     const navigate = useNavigate();
+    const { articles } = useArtikel({ limit: 3 });
 
     const handleHeroSearch = (e) => {
         e.preventDefault();
@@ -74,7 +77,27 @@ export default function Beranda() {
             </div>
         </section>
 
-        {/* Otw artikel */}
+        {/* Artikel */}
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div className="mb-6 flex items-center justify-between">
+            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                Artikel Terbaru
+            </h2>
+            <Link
+                to="/artikel"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-colors hover:text-[#FF8D29]"
+            >
+                Lihat Semua
+                <ArrowRight className="h-4 w-4" />
+            </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+            ))}
+            </div>
+        </section>
         </main>
     );
 }
